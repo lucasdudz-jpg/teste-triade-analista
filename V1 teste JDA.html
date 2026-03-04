@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Teste de Autoconhecimento — Jornada do Analista</title>
+  <meta name="description" content="Diagnóstico rápido pela Tríade do Analista: Análise de Dados, Mentalidade e Maturidade. Veja seu nível e a jornada completa de evolução." />
+
+  <style>
+    :root{
+      /* Branding */
+      --ink:#1F3E4A;
+      --gold:#D2A23A;
+      --bg:#F3EBDD;
+      --bg2:#E7D8C4;
+
+      --card: rgba(255,255,255,.74);
+      --card2: rgba(255,255,255,.90);
+      --muted: rgba(31,62,74,.72);
+
+      --shadow: 0 18px 44px rgba(0,0,0,.10);
+      --shadow2: 0 10px 24px rgba(0,0,0,.08);
+
+      --radius: 18px;
+      --ease: cubic-bezier(.2,.9,.2,1);
+      --dur: 220ms;
+
+      /* ✅ LOGO (ajuste aqui) */
+      --logo-url: url('/assets/logo-jornada.png'); /* mantém para watermark + fallback */
+      --logo-src: '/assets/logo-jornada.png';      /* ✅ ajuste aqui para o <img> do topo */
+      --logo-size: 44px;
+      --wm-size: 86px;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 420px at 15% 10%, rgba(210,162,58,.11), transparent 60%),
+        radial-gradient(800px 360px at 85% 20%, rgba(31,62,74,.10), transparent 60%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      min-height:100vh;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* watermark sutil (background) */
+    body:after{
+      content:"";
+      position:fixed;
+      right:-140px;
+      bottom:-170px;
+      width:560px; height:560px;
+      background:
+        radial-gradient(circle at center, rgba(31,62,74,.08) 0 2px, transparent 2px),
+        radial-gradient(circle at center, transparent 0 130px, rgba(31,62,74,.06) 130px 132px, transparent 132px),
+        radial-gradient(circle at center, transparent 0 210px, rgba(31,62,74,.05) 210px 212px, transparent 212px),
+        conic-gradient(from 0deg, rgba(31,62,74,.06), transparent 40%, rgba(31,62,74,.05), transparent 80%, rgba(31,62,74,.06));
+      border-radius:999px;
+      opacity:.30;
+      pointer-events:none;
+      filter: blur(.25px);
+    }
+
+    .wrap{
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 22px 16px 44px;
+      position:relative;
+      z-index:1;
+    }
+
+    /* ===== Topbar ===== */
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding: 12px 14px;
+      border: 1px solid rgba(31,62,74,.22);
+      background: rgba(255,255,255,.62);
+      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      box-shadow: var(--shadow2);
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 0;
+      flex: 0 0 auto;
+    }
+
+    /* ✅ Logo real (img) + fallback via background */
+    .brandLogo{
+      width: var(--logo-size);
+      height: var(--logo-size);
+      border-radius: 12px;
+      background-image: var(--logo-url);
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: rgba(255,255,255,.78);
+      border: 1px solid rgba(31,62,74,.16);
+      box-shadow: 0 10px 18px rgba(0,0,0,.05);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      flex: 0 0 auto;
+    }
+    .brandLogo img{
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display:block;
+    }
+    .brandLogo.no-img img{ display:none; } /* fallback pro background */
+
+    .brandText{
+      display:flex;
+      flex-direction:column;
+      line-height:1.08;
+      min-width:0;
+    }
+    .brandText .name{
+      font-weight: 950;
+      letter-spacing: .35px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 320px;
+    }
+    .brandText .sub{
+      font-weight: 850;
+      color: rgba(31,62,74,.72);
+      font-size: 12px;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 320px;
+    }
+
+    .progressBox{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      min-width: 220px;
+    }
+    .progressTop{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      font-weight: 850;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: rgba(31,62,74,.85);
+    }
+    .bar{
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(31,62,74,.11);
+      overflow:hidden;
+      border: 1px solid rgba(31,62,74,.16);
+    }
+    .bar > div{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(210,162,58,1), rgba(31,62,74,.55));
+      border-radius: 999px;
+      transition: width var(--dur) var(--ease);
+      will-change: width;
+    }
+
+    /* ===== Buttons ===== */
+    button{ -webkit-tap-highlight-color: transparent; }
+    .btn{
+      border: 1px solid rgba(31,62,74,.28);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-weight: 950;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: rgba(255,255,255,.74);
+      color: var(--ink);
+      transition: transform .06s ease, background .2s ease, border-color .2s ease, opacity .2s ease;
+      touch-action: manipulation;
+      user-select:none;
+    }
+    .btn:hover{ background: rgba(255,255,255,.90); border-color: rgba(31,62,74,.34); }
+    .btn:active{ transform: translateY(1px); }
+    .btn.primary{
+      background: rgba(210,162,58,.96);
+      border-color: rgba(184,137,36,.55);
+      color: var(--ink);
+      box-shadow: 0 10px 18px rgba(210,162,58,.20);
+    }
+    .btn.primary:hover{ background: rgba(210,162,58,1); }
+    .btn.ghost{ background: transparent; }
+    .btn[disabled]{ opacity:.45; cursor:not-allowed; transform:none!important; box-shadow:none!important; }
+
+    .btnRow{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      margin-top: 14px;
+    }
+
+    /* ===== Screens ===== */
+    .screen{
+      display:none;
+      padding-top: 18px;
+      opacity: 0;
+      transform: translateY(10px);
+      contain: content;
+    }
+    .screen.active{
+      display:block;
+      animation: screenIn var(--dur) var(--ease) both;
+    }
+    @keyframes screenIn{
+      from{ opacity:0; transform: translateY(10px); }
+      to{ opacity:1; transform: translateY(0px); }
+    }
+
+    .qAnimate{ opacity:0; transform: translateY(8px); }
+    .qAnimate.active{ animation: qIn 200ms var(--ease) forwards; }
+    @keyframes qIn{
+      from{ opacity:0; transform: translateY(8px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    /* Marca em todas as visões */
+    .brandWatermark{
+      position:absolute;
+      right:14px;
+      bottom:12px;
+      width: var(--wm-size);
+      height: calc(var(--wm-size) * .55);
+      background-image: var(--logo-url);
+      background-repeat:no-repeat;
+      background-position:center;
+      background-size:contain;
+      opacity:.12;
+      pointer-events:none;
+      filter: grayscale(10%);
+      transform: translateZ(0);
+    }
+
+    /* ===== Cards ===== */
+    .card{
+      background: rgba(255,255,255,.74);
+      border: 1px solid rgba(31,62,74,.20);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      position:relative;
+      overflow:hidden;
+      backdrop-filter: blur(6px);
+    }
+    .card:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background: linear-gradient(135deg, rgba(210,162,58,.10), transparent 35%, rgba(31,62,74,.08));
+      opacity:.55;
+    }
+    .card > *{ position:relative; }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .titleSerif{
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 950;
+      font-size: 42px;
+      line-height: 1.04;
+      margin: 0 0 10px;
+      letter-spacing: .2px;
+    }
+    .p{
+      margin: 0;
+      color: rgba(31,62,74,.88);
+      font-weight: 650;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .steps{ display:flex; flex-direction:column; gap: 10px; margin-top: 14px; }
+    .step{
+      display:flex; gap: 12px; align-items:flex-start;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(31,62,74,.14);
+      background: rgba(255,255,255,.62);
+    }
+    .chip{
+      min-width: 34px; height: 34px;
+      border-radius: 12px;
+      background: rgba(210,162,58,.18);
+      border: 1px solid rgba(210,162,58,.44);
+      display:flex; align-items:center; justify-content:center;
+      font-weight: 950; color: rgba(184,137,36,1);
+    }
+    .step b{ display:block; font-weight: 950; letter-spacing:.3px; margin-bottom: 4px; }
+
+    .cta{
+      display:flex; flex-direction:column; justify-content:space-between; gap: 14px;
+      background: rgba(255,255,255,.68);
+      border: 1px dashed rgba(210,162,58,.65);
+      box-shadow: var(--shadow2);
+    }
+
+    .kicker{
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .9px;
+      font-size: 12px;
+      color: rgba(31,62,74,.80);
+      margin-bottom: 8px;
+    }
+
+    .triadMini{ display:grid; grid-template-columns: 1fr; gap: 10px; margin-top: 6px; }
+    .pillTag{
+      display:flex; justify-content:space-between; align-items:center;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(31,62,74,.14);
+      background: rgba(255,255,255,.72);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      font-size: 12px;
+    }
+    .dot{ width:10px; height:10px; border-radius:999px; background: var(--gold); border: 1px solid rgba(31,62,74,.25); display:inline-block; }
+
+    /* Intro */
+    .introGrid{ display:grid; grid-template-columns: 1fr; gap:14px; }
+    .introTitle{
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 950;
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.08;
+    }
+    .focusBadge{
+      display:inline-flex; align-items:center; gap:10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(31,62,74,.08);
+      border: 1px solid rgba(31,62,74,.18);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      font-size: 12px;
+    }
+    .focusBadge .mark{ width:10px; height:10px; border-radius:999px; background: var(--gold); border: 1px solid rgba(31,62,74,.25); }
+
+    /* Question */
+    .qWrap{ max-width: 780px; margin: 0 auto; }
+    .qCard{
+      background: rgba(255,255,255,.90);
+      border: 1px solid rgba(31,62,74,.20);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      position:relative;
+      overflow:hidden;
+    }
+    .qCard:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius: 24px;
+      padding:2px;
+      background: linear-gradient(135deg, rgba(210,162,58,.55), rgba(31,62,74,.20), rgba(210,162,58,.25));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+              mask-composite: exclude;
+      pointer-events:none;
+      opacity:.55;
+    }
+    .qMeta{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom: 10px; }
+    .qMeta .pill{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(31,62,74,.20);
+      background: rgba(255,255,255,.78);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      font-size: 11px;
+    }
+    .qText{ margin: 12px 0 6px; font-weight: 950; font-size: 24px; line-height: 1.16; letter-spacing: .1px; }
+    .qSub{ margin:0; color: rgba(31,62,74,.84); font-weight: 650; line-height: 1.5; font-size: 14px; }
+
+    /* ✅ Exemplo prático (sempre visível) */
+    .exampleBox{
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(210,162,58,.10);
+      border: 1px dashed rgba(210,162,58,.55);
+      color: rgba(31,62,74,.92);
+      font-weight: 650;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    .exampleBox b{
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      font-weight: 950;
+      font-size: 12px;
+      color: rgba(31,62,74,.88);
+      display:block;
+      margin-bottom:6px;
+    }
+
+    .scale{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .opt{
+      border-radius: 18px;
+      padding: 14px 12px;
+      border: 1px solid rgba(31,62,74,.26);
+      background: rgba(255,255,255,.82);
+      cursor: pointer;
+      text-align:left;
+      transition: transform .06s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+      min-height: 66px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap: 2px;
+      touch-action: manipulation;
+      user-select:none;
+      will-change: transform;
+    }
+    .opt:hover{ border-color: rgba(31,62,74,.34); box-shadow: 0 10px 18px rgba(0,0,0,.06); }
+    .opt:active{ transform: translateY(1px); }
+    .opt .n{ font-weight: 950; font-size: 14px; letter-spacing:.35px; }
+    .opt .t{ font-weight: 900; font-size: 12px; color: rgba(31,62,74,.76); text-transform: uppercase; letter-spacing:.65px; }
+    .opt.active{
+      background: rgba(210,162,58,.92);
+      border-color: rgba(184,137,36,.65);
+      box-shadow: 0 14px 24px rgba(210,162,58,.18);
+    }
+    .opt.active .t{ color: rgba(31,62,74,.95); }
+
+    /* Results */
+    .resultsGrid{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap: 16px;
+      align-items:start;
+    }
+
+    .table{
+      width:100%;
+      border-collapse: collapse;
+      border-radius: 18px;
+      overflow:hidden;
+      border: 1px solid rgba(31,62,74,.18);
+      background: rgba(255,255,255,.68);
+      box-shadow: var(--shadow2);
+      margin-bottom: 12px;
+    }
+    .table th, .table td{
+      padding: 12px 12px;
+      border-bottom: 1px solid rgba(31,62,74,.14);
+      text-align:left;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      font-size: 12px;
+      vertical-align: top;
+    }
+    .table th{ background: rgba(31,62,74,.06); color: rgba(31,62,74,.92); }
+    .table tr:last-child td{ border-bottom:none; }
+
+    .levelBadge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(31,62,74,.20);
+      background: rgba(210,162,58,.18);
+    }
+    .levelBadge .dot{ width:10px; height:10px; border-radius:999px; background: var(--gold); }
+
+    .diagCards{ margin-top: 12px; display:grid; grid-template-columns: 1fr; gap: 10px; }
+    .diagCard{
+      background: rgba(255,255,255,.74);
+      border: 1px solid rgba(31,62,74,.14);
+      border-radius: 18px;
+      box-shadow: var(--shadow2);
+      padding: 14px;
+      position:relative;
+      overflow:hidden;
+    }
+    .diagHead{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom: 6px; }
+    .diagHead .pillSmall{
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(31,62,74,.06);
+      border: 1px solid rgba(31,62,74,.14);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      font-size: 11px;
+    }
+    .diagText{ margin:0; color: rgba(31,62,74,.88); font-weight: 650; line-height: 1.55; font-size: 14px; }
+
+    .journeyTitle{
+      margin: 12px 0 8px;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .9px;
+      font-size: 12px;
+      color: rgba(31,62,74,.86);
+    }
+    .journeyItem{
+      padding: 10px 10px;
+      margin-bottom: 7px;
+      border-radius: 14px;
+      border: 1px solid rgba(31,62,74,.12);
+      background: rgba(255,255,255,.62);
+    }
+    .journeyItem.current{
+      background: rgba(210,162,58,.20);
+      border-color: rgba(184,137,36,.34);
+    }
+    .journeyItem .h{
+      font-weight: 950;
+      font-size: 13px;
+      letter-spacing:.2px;
+      margin: 0 0 4px;
+      color: rgba(31,62,74,.95);
+    }
+    .journeyItem .d{
+      margin: 0;
+      font-weight: 650;
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(31,62,74,.86);
+    }
+
+    .canvasCard{
+      background: rgba(255,255,255,.62);
+      border: 1px solid rgba(31,62,74,.16);
+      border-radius: 18px;
+      box-shadow: var(--shadow2);
+      padding: 14px;
+      position:relative;
+      overflow:hidden;
+    }
+    canvas{
+      width:100%;
+      height:auto;
+      border-radius: 16px;
+      border: 1px solid rgba(31,62,74,.14);
+      background: rgba(255,255,255,.62);
+    }
+
+    .note{ margin-top: 10px; font-size: 12px; color: rgba(31,62,74,.80); font-weight: 650; line-height: 1.4; }
+    .hide{ display:none !important; }
+
+    :focus-visible{
+      outline: 3px solid rgba(210,162,58,.55);
+      outline-offset: 2px;
+      border-radius: 14px;
+    }
+
+    /* ✅ RESPONSIVO (híbrido: PC + smartphone) */
+    @media (max-width: 980px){
+      .hero{ grid-template-columns: 1fr; }
+      .resultsGrid{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px){
+      .wrap{ padding: 14px 12px 28px; }
+
+      .topbar{
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 10px;
+      }
+      .brand{ flex: 1 1 auto; }
+      .brandText .name, .brandText .sub{ max-width: 240px; }
+
+      .progressBox{
+        flex: 1 1 100%;
+        min-width: 0;
+        order: 3;
+      }
+      .topbar > div:last-child{ order: 2; }
+
+      .titleSerif{ font-size: 34px; }
+      .introTitle{ font-size: 28px; }
+      .qText{ font-size: 20px; }
+      .scale{ grid-template-columns: 1fr 1fr; }
+      .btn{ padding: 12px 14px; }
+    }
+
+    /* Reduce motion (FIX crítico) */
+    @media (prefers-reduced-motion: reduce){
+      .screen.active{ opacity: 1 !important; transform: none !important; }
+      .qAnimate.active{ opacity: 1 !important; transform: none !important; }
+
+      .screen.active, .qAnimate.active{ animation:none !important; }
+      .bar > div{ transition:none !important; }
+      *{ scroll-behavior:auto !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <!-- ✅ Logo IMAGEM no título (esquerda) -->
+        <div class="brandLogo" id="brandLogoWrap" aria-hidden="true" title="Jornada do Analista">
+          <img id="brandImg" alt="Logo Jornada do Analista">
+        </div>
+
+        <div class="brandText">
+          <div class="name">Jornada do Analista</div>
+          <div class="sub">Teste de Autoconhecimento • Tríade</div>
+        </div>
+      </div>
+
+      <div class="progressBox" id="progressBox">
+        <div class="progressTop">
+          <div>Progresso</div>
+          <div id="progressCount">0/12</div>
+        </div>
+        <div class="bar"><div id="progressFill"></div></div>
+      </div>
+
+      <div style="min-width:120px;display:flex;justify-content:flex-end;">
+        <button class="btn ghost" id="resetBtn" title="Reiniciar" type="button">Reiniciar</button>
+      </div>
+    </div>
+
+    <!-- SCREEN: COVER -->
+    <section id="screen-cover" class="screen active">
+      <div class="hero">
+        <div class="card">
+          <h1 class="titleSerif">Teste de Autoconhecimento</h1>
+          <p class="p">
+            Um diagnóstico rápido e claro, baseado na <b>Tríade do Analista</b>:
+            <b>Análise de Dados</b>, <b>Mentalidade</b> e <b>Maturidade</b>.
+          </p>
+
+          <div class="steps">
+            <div class="step">
+              <div class="chip">1</div>
+              <div>
+                <b>Diagnóstico</b>
+                <div class="p">Você responde 12 perguntas (0 a 3) e recebe seu nível em cada pilar.</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="chip">2</div>
+              <div>
+                <b>Jornada</b>
+                <div class="p">O resultado mostra seu nível e a trilha completa de evolução em cada pilar.</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="chip">3</div>
+              <div>
+                <b>Clareza</b>
+                <div class="p">Cada pergunta já traz um exemplo prático para ajudar quem está começando.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="btnRow">
+            <button class="btn primary" id="startBtn" type="button">Começar</button>
+          </div>
+
+          <div class="brandWatermark" aria-hidden="true"></div>
+        </div>
+
+        <div class="card cta">
+          <div>
+            <div class="kicker">A Tríade</div>
+            <div class="triadMini">
+              <div class="pillTag"><span>Análise de Dados</span> <span class="dot"></span></div>
+              <div class="pillTag"><span>Mentalidade</span> <span class="dot"></span></div>
+              <div class="pillTag"><span>Maturidade</span> <span class="dot"></span></div>
+            </div>
+          </div>
+
+          <div class="note">
+            Escala simples: 0 (Nunca) • 1 (Às vezes) • 2 (Frequentemente) • 3 (Sempre)
+          </div>
+
+          <div class="brandWatermark" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN: INTRO -->
+    <section id="screen-intro" class="screen">
+      <div class="introGrid">
+        <div class="card">
+          <div class="kicker">Próximo pilar</div>
+          <h2 class="introTitle" id="introTitle">—</h2>
+
+          <div style="margin-top:10px;">
+            <span class="focusBadge"><span class="mark"></span> Você vai responder 4 perguntas</span>
+          </div>
+
+          <p class="p" id="introText" style="margin-top:12px;">—</p>
+
+          <div class="btnRow">
+            <button class="btn" id="introBackBtn" type="button">Voltar</button>
+            <button class="btn primary" id="introNextBtn" type="button">Começar</button>
+          </div>
+
+          <div class="brandWatermark" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN: QUESTION -->
+    <section id="screen-question" class="screen">
+      <div class="qWrap">
+        <div class="qCard">
+          <div class="qMeta">
+            <div class="pill" id="pillPillar">Pilar</div>
+            <div class="pill" id="pillStep">Pergunta 1/4</div>
+          </div>
+
+          <div class="qText qAnimate" id="qText">—</div>
+          <p class="qSub qAnimate" id="qSub">—</p>
+
+          <!-- ✅ EXEMPLO PRÁTICO VOLTOU (e agora anima / aparece corretamente) -->
+          <div class="exampleBox qAnimate" id="exampleBox">
+            <b>Exemplo prático</b>
+            <div id="exampleText">—</div>
+          </div>
+
+          <div class="scale qAnimate" id="scale"></div>
+
+          <div class="btnRow">
+            <button class="btn" id="qBackBtn" type="button">Voltar</button>
+            <button class="btn primary" id="qNextBtn" type="button" disabled aria-disabled="true">Próximo</button>
+          </div>
+
+          <div class="brandWatermark" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN: RESULTS -->
+    <section id="screen-results" class="screen">
+      <div class="resultsGrid">
+        <div>
+          <div class="kicker">Resultado</div>
+          <h2 class="introTitle" style="margin:0 0 8px;">Seu diagnóstico</h2>
+
+          <div style="margin-bottom:12px;font-weight:950;letter-spacing:.9px;text-transform:uppercase;font-size:12px;opacity:.82;">
+            Diagnóstico Oficial • Jornada do Analista
+          </div>
+
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Pilar</th>
+                <th>Nível</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Análise de Dados</td>
+                <td><span class="levelBadge"><span class="dot"></span><span id="outData">—</span></span></td>
+              </tr>
+              <tr>
+                <td>Mentalidade</td>
+                <td><span class="levelBadge"><span class="dot"></span><span id="outMind">—</span></span></td>
+              </tr>
+              <tr>
+                <td>Maturidade</td>
+                <td><span class="levelBadge"><span class="dot"></span><span id="outMat">—</span></span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="diagCards" id="diagCards"></div>
+
+          <div class="btnRow">
+            <button class="btn" id="resultsBackBtn" type="button">Voltar</button>
+            <button class="btn primary" id="resultsRestartBtn" type="button">Refazer teste</button>
+          </div>
+        </div>
+
+        <div class="canvasCard">
+          <div class="kicker">Radar</div>
+          <canvas id="triCanvas" width="420" height="360"></canvas>
+          <div class="note">O radar usa escala de nível (1 a 4) para cada pilar.</div>
+
+          <div class="brandWatermark" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    "use strict";
+
+    /* ✅ Logo no topo: use a mesma URL do seu site */
+    const brandImg = document.getElementById("brandImg");
+    const brandLogoWrap = document.getElementById("brandLogoWrap");
+
+    // Tenta usar --logo-src (string) se existir, senão cai no default do CSS
+    const css = getComputedStyle(document.documentElement);
+    const logoSrc = (css.getPropertyValue("--logo-src") || "").trim().replace(/^['"]|['"]$/g, "");
+
+    if(logoSrc){
+      brandImg.src = logoSrc;
+      brandImg.onload = () => brandLogoWrap.classList.remove("no-img");
+      brandImg.onerror = () => brandLogoWrap.classList.add("no-img");
+    } else {
+      // sem src definido -> força fallback
+      brandLogoWrap.classList.add("no-img");
+    }
+
+    /* ========= Dados ========= */
+    const SCALE = [
+      { value: 0, label: "Nunca" },
+      { value: 1, label: "Às vezes" },
+      { value: 2, label: "Frequentemente" },
+      { value: 3, label: "Sempre" }
+    ];
+
+    const MIN_FOR_TOP_LEVEL = 2;
+
+    const JOURNEY = {
+      data: {
+        1: { title: "Nível 1 – Descritivo",  desc: "Você relata o que aconteceu (o número mudou), mas ainda não explica o porquê com consistência." },
+        2: { title: "Nível 2 – Diagnóstico", desc: "Você já explica o porquê (causa/driver) em muitas análises, conectando variação com motivo." },
+        3: { title: "Nível 3 – Preditivo",   desc: "Você começa a antecipar o que pode acontecer se o cenário continuar, projetando impactos futuros." },
+        4: { title: "Nível 4 – Estratégico", desc: "Você transforma análise em decisão: causa, cenário e recomendação clara para ação." }
+      },
+      mind: {
+        1: { title: "Mentalidade Reativa",       desc: "Você tende a executar no automático, com pouco questionamento sobre objetivo e contexto." },
+        2: { title: "Mentalidade Colaborativa",  desc: "Você já alinha forma e prazo, mas ainda oscila para entender o problema por trás da demanda." },
+        3: { title: "Mentalidade Analítica",     desc: "Você busca contexto com frequência e começa a direcionar soluções melhores para o negócio." },
+        4: { title: "Mentalidade Protagonista",  desc: "Você atua como protagonista: entende o problema, sugere caminhos e direciona a melhor solução." }
+      },
+      mat: {
+        1: { title: "Aprendiz",       desc: "Você está consolidando base e segurança. O foco é ganhar domínio e consistência." },
+        2: { title: "Executor",       desc: "Você entrega bem, mas ainda tem retrabalho. O próximo passo é organizar e automatizar." },
+        3: { title: "Simplificador",  desc: "Você simplifica e comunica melhor: suas análises ficam mais claras e úteis para decisão." },
+        4: { title: "Multiplicador",  desc: "Você multiplica: além de executar com excelência, eleva o time compartilhando padrões e aprendizados." }
+      }
+    };
+
+    const PILLARS = [
+      {
+        key: "data",
+        name: "Análise de Dados",
+        intro: "Responda pensando nas suas análises mais comuns no trabalho.",
+        questions: [
+          { text:"Você percebe quando algo mudou nos seus números?", sub:"Você identifica quando um resultado está diferente do normal?", example:"A margem deste mês ficou menor do que a média dos últimos meses." },
+          { text:"Você consegue explicar por que essa mudança aconteceu?", sub:"Você identifica o motivo principal da variação?", example:"A margem caiu porque os descontos aumentaram na linha X." },
+          { text:"Você consegue prever o que pode acontecer se nada mudar?", sub:"Você consegue imaginar o impacto futuro desse comportamento?", example:"Se continuarmos com esse desconto, o resultado pode piorar nos próximos meses." },
+          { text:"Você sugere o que deve ser feito para melhorar o resultado?", sub:"Você transforma sua análise em uma recomendação clara?", example:"Recomendar ajustar a política de desconto antes do próximo ciclo." }
+        ],
+        invertIndex: []
+      },
+      {
+        key: "mind",
+        name: "Mentalidade",
+        intro: "Responda baseado no seu comportamento no dia a dia.",
+        questions: [
+          { text:"Você começa a fazer uma demanda sem entender o motivo dela?", sub:"Você executa antes de perguntar o “por quê”?", example:"Você recebe um pedido e já começa a fazer, sem perguntar qual decisão isso vai apoiar." },
+          { text:"Você conversa sobre prazo, formato ou objetivo antes de começar?", sub:"Você alinha as entradas e a melhor forma de entrega antes de executar.", example:"Você pergunta qual prazo faz sentido, quais filtros precisam existir e como a entrega será usada." },
+          { text:"Você tenta entender qual problema aquela demanda quer resolver?", sub:"Você busca o contexto e o impacto antes de fazer.", example:"Você pergunta “qual problema isso resolve?” e “qual decisão vai ser tomada com isso?”" },
+          { text:"Você orienta a melhor solução, mesmo que isso signifique sugerir outro caminho?", sub:"Você propõe alternativas e sabe direcionar quando necessário.", example:"Você sugere um caminho mais simples/eficiente do que o que foi pedido originalmente." }
+        ],
+        invertIndex: [0]
+      },
+      {
+        key: "mat",
+        name: "Maturidade",
+        intro: "Responda pensando em como você atua como analista.",
+        questions: [
+          { text:"Você se sente seguro(a) com o que faz hoje?", sub:"Você consegue entregar com confiança e qualidade.", example:"Você sabe o que precisa fazer e consegue entregar sem depender de alguém para cada passo." },
+          { text:"Seu trabalho é organizado e automatizado (não precisa refazer tudo todo mês)?", sub:"Você tem um processo repetível e com menos retrabalho.", example:"Base entra, modelo roda, você revisa — em vez de refazer tudo do zero." },
+          { text:"Qualquer pessoa entenderia sua análise em poucos segundos?", sub:"Você comunica de forma simples e direta.", example:"Um gráfico/resumo deixa claro o que aconteceu e por quê sem explicação longa." },
+          { text:"Você compartilha o que aprende com outras pessoas?", sub:"Você ajuda outros a evoluir com o que você aprendeu.", example:"Você ensina um padrão, um modelo, um atalho ou uma lógica de análise para o time." }
+        ],
+        invertIndex: []
+      }
+    ];
+
+    /* ========= Estado ========= */
+    const state = {
+      cursor: 0,
+      answers: {
+        data: Array(4).fill(null),
+        mind: Array(4).fill(null),
+        mat:  Array(4).fill(null)
+      }
+    };
+    const totalQuestions = 12;
+
+    /* ========= Cache ========= */
+    const el = {
+      screens: Array.from(document.querySelectorAll(".screen")),
+      progressBox: document.getElementById("progressBox"),
+      progressCount: document.getElementById("progressCount"),
+      progressFill: document.getElementById("progressFill"),
+      resetBtn: document.getElementById("resetBtn"),
+
+      startBtn: document.getElementById("startBtn"),
+      introTitle: document.getElementById("introTitle"),
+      introText: document.getElementById("introText"),
+      introBackBtn: document.getElementById("introBackBtn"),
+      introNextBtn: document.getElementById("introNextBtn"),
+
+      pillPillar: document.getElementById("pillPillar"),
+      pillStep: document.getElementById("pillStep"),
+      qText: document.getElementById("qText"),
+      qSub: document.getElementById("qSub"),
+      exampleBox: document.getElementById("exampleBox"),
+      exampleText: document.getElementById("exampleText"),
+      scale: document.getElementById("scale"),
+      qBackBtn: document.getElementById("qBackBtn"),
+      qNextBtn: document.getElementById("qNextBtn"),
+
+      outData: document.getElementById("outData"),
+      outMind: document.getElementById("outMind"),
+      outMat: document.getElementById("outMat"),
+      diagCards: document.getElementById("diagCards"),
+      resultsBackBtn: document.getElementById("resultsBackBtn"),
+      resultsRestartBtn: document.getElementById("resultsRestartBtn"),
+
+      triCanvas: document.getElementById("triCanvas"),
+    };
+
+    let currentPillarKey = "data";
+    let currentQIdx = 0;
+
+    /* ========= Utils ========= */
+    function show(screenId){
+      for(const s of el.screens) s.classList.remove("active");
+      document.getElementById(screenId).classList.add("active");
+      requestAnimationFrame(()=>{
+        try{ window.scrollTo({ top: 0, behavior: "smooth" }); }
+        catch(e){ window.scrollTo(0,0); }
+      });
+      updateTopbarVisibility(screenId);
+    }
+
+    function updateTopbarVisibility(screenId){
+      const hideProgress = (screenId === "screen-cover");
+      el.progressBox.classList.toggle("hide", hideProgress);
+      el.resetBtn.classList.toggle("hide", hideProgress);
+    }
+
+    function countAnswered(){
+      const a = state.answers;
+      let n = 0;
+      for(const v of a.data) if(v!==null) n++;
+      for(const v of a.mind) if(v!==null) n++;
+      for(const v of a.mat)  if(v!==null) n++;
+      return n;
+    }
+
+    function updateProgress(){
+      const answeredCount = countAnswered();
+      el.progressCount.textContent = `${answeredCount}/${totalQuestions}`;
+      el.progressFill.style.width = `${(answeredCount / totalQuestions) * 100}%`;
+    }
+
+    function pillarFromCursor(cursor){
+      if(cursor <= 3) return { pillar: PILLARS[0], idx: cursor };
+      if(cursor <= 7) return { pillar: PILLARS[1], idx: cursor - 4 };
+      return { pillar: PILLARS[2], idx: cursor - 8 };
+    }
+
+    /* ✅ agora também anima/mostra o exemplo prático */
+    function animateQuestionContent(){
+      const nodes = [el.qText, el.qSub, el.exampleBox, el.scale];
+      for(const node of nodes){
+        node.classList.remove("active");
+        requestAnimationFrame(()=> node.classList.add("active"));
+      }
+    }
+
+    function setNextEnabled(enabled){
+      el.qNextBtn.disabled = !enabled;
+      el.qNextBtn.setAttribute("aria-disabled", enabled ? "false" : "true");
+    }
+
+    /* ========= Intro ========= */
+    function goIntro(pillarKey){
+      const pillar = PILLARS.find(p => p.key === pillarKey);
+      el.introTitle.textContent = pillar.name;
+      el.introText.textContent = pillar.intro;
+
+      el.introBackBtn.onclick = () => {
+        if(pillarKey === "data") return show("screen-cover");
+        if(pillarKey === "mind") { state.cursor = 3; return renderQuestion(); }
+        if(pillarKey === "mat")  { state.cursor = 7; return renderQuestion(); }
+      };
+
+      el.introNextBtn.onclick = () => {
+        state.cursor = pillarKey === "data" ? 0 : pillarKey === "mind" ? 4 : 8;
+        renderQuestion();
+      };
+
+      show("screen-intro");
+      updateProgress();
+    }
+
+    /* ========= Scale (1 vez) ========= */
+    function buildScaleOnce(){
+      const frag = document.createDocumentFragment();
+      for(const opt of SCALE){
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.dataset.value = String(opt.value);
+        b.innerHTML = `<div class="n">${opt.value}</div><div class="t">${opt.label}</div>`;
+        frag.appendChild(b);
+      }
+      el.scale.replaceChildren(frag);
+
+      el.scale.addEventListener("click", (ev) => {
+        const btn = ev.target.closest(".opt");
+        if(!btn) return;
+
+        const value = Number(btn.dataset.value);
+        state.answers[currentPillarKey][currentQIdx] = value;
+
+        for(const child of el.scale.children) child.classList.remove("active");
+        btn.classList.add("active");
+
+        setNextEnabled(true);
+        updateProgress();
+      });
+    }
+
+    function syncScaleSelection(){
+      const val = state.answers[currentPillarKey][currentQIdx];
+      for(const btn of el.scale.children){
+        btn.classList.toggle("active", Number(btn.dataset.value) === val);
+      }
+      setNextEnabled(val !== null);
+    }
+
+    /* ========= Perguntas ========= */
+    function renderQuestion(){
+      const { pillar, idx } = pillarFromCursor(state.cursor);
+      const q = pillar.questions[idx];
+
+      currentPillarKey = pillar.key;
+      currentQIdx = idx;
+
+      el.pillPillar.textContent = pillar.name;
+      el.pillStep.textContent = `Pergunta ${idx + 1}/4`;
+
+      el.qText.textContent = q.text;
+      el.qSub.textContent = q.sub;
+      el.exampleText.textContent = q.example;
+
+      syncScaleSelection();
+
+      el.qBackBtn.onclick = () => {
+        if(idx === 0) return goIntro(pillar.key);
+        state.cursor -= 1;
+        renderQuestion();
+      };
+
+      el.qNextBtn.onclick = () => {
+        if(el.qNextBtn.disabled) return;
+
+        if(state.cursor === totalQuestions - 1){
+          return renderResults();
+        }
+
+        if(idx === 3){
+          if(pillar.key === "data") return goIntro("mind");
+          if(pillar.key === "mind") return goIntro("mat");
+        }
+
+        state.cursor += 1;
+        renderQuestion();
+      };
+
+      show("screen-question");
+      updateProgress();
+      animateQuestionContent();
+    }
+
+    /* ========= Score ========= */
+    function pillarScoredAnswers(pillarKey){
+      const pillar = PILLARS.find(p => p.key === pillarKey);
+      const raw = state.answers[pillarKey].slice();
+
+      for(const i of pillar.invertIndex){
+        raw[i] = 3 - raw[i];
+      }
+
+      let sum = 0;
+      let canBeTop = true;
+      for(const v of raw){
+        sum += v;
+        if(v < MIN_FOR_TOP_LEVEL) canBeTop = false;
+      }
+      return { sum, canBeTop };
+    }
+
+    function levelFromSum(sum, canBeTop){
+      let level = 1;
+      if(sum >= 4)  level = 2;
+      if(sum >= 7)  level = 3;
+      if(sum >= 10) level = 4;
+      if(level === 4 && !canBeTop) level = 3;
+      return level;
+    }
+
+    function allAnswered(){
+      return countAnswered() === totalQuestions;
+    }
+
+    function renderDiagCards(results){
+      el.diagCards.innerHTML = "";
+
+      for(const r of results){
+        const current = JOURNEY[r.pillarKey][r.level];
+
+        let journeyItems = "";
+        for(const n of [1,2,3,4]){
+          const item = JOURNEY[r.pillarKey][n];
+          const isCurrent = (n === r.level);
+          journeyItems += `
+            <div class="journeyItem ${isCurrent ? "current" : ""}">
+              <div class="h">${item.title}${isCurrent ? " • (Você está aqui)" : ""}</div>
+              <p class="d">${item.desc}</p>
+            </div>
+          `;
+        }
+
+        const div = document.createElement("div");
+        div.className = "diagCard";
+        div.innerHTML = `
+          <div class="diagHead">
+            <div class="pillSmall">${r.pillarName}</div>
+            <div class="levelBadge"><span class="dot"></span><span>${current.title}</span></div>
+          </div>
+
+          <p class="diagText" style="margin-bottom:10px;">
+            <b style="font-weight:950;">Seu momento atual:</b> ${current.desc}
+          </p>
+
+          <div class="journeyTitle">A Jornada de Evolução (todos os níveis)</div>
+          ${journeyItems}
+
+          <div class="brandWatermark" aria-hidden="true"></div>
+        `;
+        el.diagCards.appendChild(div);
+      }
+    }
+
+    function renderResults(){
+      if(!allAnswered()){
+        alert("Responda todas as 12 perguntas antes de ver o resultado.");
+        return;
+      }
+
+      const sData = pillarScoredAnswers("data");
+      const sMind = pillarScoredAnswers("mind");
+      const sMat  = pillarScoredAnswers("mat");
+
+      const lvData = levelFromSum(sData.sum, sData.canBeTop);
+      const lvMind = levelFromSum(sMind.sum, sMind.canBeTop);
+      const lvMat  = levelFromSum(sMat.sum,  sMat.canBeTop);
+
+      el.outData.textContent = JOURNEY.data[lvData].title;
+      el.outMind.textContent = JOURNEY.mind[lvMind].title;
+      el.outMat.textContent  = JOURNEY.mat[lvMat].title;
+
+      renderDiagCards([
+        { pillarKey:"data", pillarName:"Análise de Dados", level: lvData },
+        { pillarKey:"mind", pillarName:"Mentalidade",     level: lvMind },
+        { pillarKey:"mat",  pillarName:"Maturidade",      level: lvMat  }
+      ]);
+
+      drawTriad({ data: lvData, mind: lvMind, mat: lvMat });
+
+      el.resultsBackBtn.onclick = () => {
+        state.cursor = totalQuestions - 1;
+        renderQuestion();
+      };
+      el.resultsRestartBtn.onclick = resetAll;
+
+      show("screen-results");
+      updateProgress();
+    }
+
+    function drawTriad(levels){
+      const c = el.triCanvas;
+      const ctx = c.getContext("2d");
+      const W = c.width, H = c.height;
+      ctx.clearRect(0,0,W,H);
+
+      const cx = W/2, cy = H/2 + 12;
+      const R = Math.min(W,H) * 0.34;
+
+      const top  = { x: cx,          y: cy - R };
+      const left = { x: cx - R*0.92, y: cy + R*0.74 };
+      const right= { x: cx + R*0.92, y: cy + R*0.74 };
+
+      for(let i=1;i<=4;i++){
+        const t = i/4;
+        const pT = lerp({x:cx,y:cy}, top, t);
+        const pL = lerp({x:cx,y:cy}, left,t);
+        const pR = lerp({x:cx,y:cy}, right,t);
+
+        ctx.beginPath();
+        ctx.moveTo(pT.x,pT.y);
+        ctx.lineTo(pR.x,pR.y);
+        ctx.lineTo(pL.x,pL.y);
+        ctx.closePath();
+        ctx.strokeStyle = "rgba(31,62,74,.22)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      for(const p of [top,left,right]){
+        ctx.beginPath();
+        ctx.moveTo(cx,cy);
+        ctx.lineTo(p.x,p.y);
+        ctx.strokeStyle = "rgba(31,62,74,.22)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      ctx.font = "950 13px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+      ctx.fillStyle = "rgba(31,62,74,.85)";
+      text(ctx, "ANÁLISE DE DADOS", top.x, top.y - 14, "center");
+      text(ctx, "MATURIDADE", left.x - 10, left.y + 22, "right");
+      text(ctx, "MENTALIDADE", right.x + 10, right.y + 22, "left");
+
+      const pD = lerp({x:cx,y:cy}, top,  clamp(levels.data/4));
+      const pM = lerp({x:cx,y:cy}, right,clamp(levels.mind/4));
+      const pT = lerp({x:cx,y:cy}, left, clamp(levels.mat/4));
+
+      ctx.beginPath();
+      ctx.moveTo(pD.x,pD.y);
+      ctx.lineTo(pM.x,pM.y);
+      ctx.lineTo(pT.x,pT.y);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(210,162,58,.28)";
+      ctx.strokeStyle = "rgba(31,62,74,.70)";
+      ctx.lineWidth = 3;
+      ctx.fill();
+      ctx.stroke();
+
+      for(const p of [pD,pM,pT]){
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,6,0,Math.PI*2);
+        ctx.fillStyle = "rgba(31,62,74,.82)";
+        ctx.fill();
+      }
+
+      ctx.font = "900 12px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+      ctx.fillStyle = "rgba(31,62,74,.75)";
+      ctx.fillText(`Dados: N${levels.data}`, 14, 22);
+      ctx.fillText(`Mentalidade: N${levels.mind}`, 14, 42);
+      ctx.fillText(`Maturidade: N${levels.mat}`, 14, 62);
+    }
+
+    function lerp(a,b,t){ return { x: a.x + (b.x-a.x)*t, y: a.y + (b.y-a.y)*t }; }
+    function clamp(x){ return Math.max(0, Math.min(1, x)); }
+    function text(ctx, str, x, y, align){ ctx.textAlign = align; ctx.fillText(str, x, y); }
+
+    function resetAll(){
+      state.cursor = 0;
+      state.answers.data.fill(null);
+      state.answers.mind.fill(null);
+      state.answers.mat.fill(null);
+
+      for(const x of el.scale.children) x.classList.remove("active");
+      setNextEnabled(false);
+
+      show("screen-cover");
+      updateProgress();
+    }
+
+    el.startBtn.addEventListener("click", () => goIntro("data"));
+    el.resetBtn.addEventListener("click", resetAll);
+
+    buildScaleOnce();
+    updateTopbarVisibility("screen-cover");
+    updateProgress();
+  </script>
+</body>
+</html>
